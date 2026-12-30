@@ -20,6 +20,9 @@ export default function Work() {
 
   return (
     <article className="work" key={slug}>
+      <div className="work-top" aria-hidden="true">
+        {tile.name}
+      </div>
       <div className="work-text">
         <h1>{tile.name}</h1>
         <p className="work-date">{tile.date}</p>
