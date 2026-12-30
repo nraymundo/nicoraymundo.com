@@ -16,6 +16,8 @@
 .frame:hover>.card,.frame:focus>.card{opacity:1}
 /* frost the picture itself: a live backdrop blur flickers and leaves seams in Chrome */
 /* the clip keeps the soft edge of the blur inside the card */
+/* a mask cuts off blur, so the masked video is blurred through a wrapper */
+.frame>.shaped{display:flex;justify-content:center;min-width:0;max-width:100%}
 .frame>:not(.card){transition:filter 0.2s;clip-path:inset(-12px round 8px)}
 .gallery figure[data-name="Reverb"] .frame>:not(.card),.gallery figure[data-name="Spotify Stats"] .frame>:not(.card){clip-path:inset(-12px -28px round 8px)}
 .frame:hover>:not(.card),.frame:focus>:not(.card){filter:blur(12px)}

@@ -49,12 +49,14 @@ export default function Grid({ projectsOnly = false, playing = true }) {
             <div className="frame" tabIndex={0}>
               {Demo && <Demo />}
               {tile.video && (
-                <Recording
-                  src={tile.video}
-                  poster={tile.poster}
-                  label={tile.alt}
-                  playing={playing}
-                />
+                <span className="shaped">
+                  <Recording
+                    src={tile.video}
+                    poster={tile.poster}
+                    label={tile.alt}
+                    playing={playing}
+                  />
+                </span>
               )}
               {tile.image && <img src={tile.image} alt={tile.alt} />}
               <figcaption className="card">
