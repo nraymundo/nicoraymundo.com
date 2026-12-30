@@ -24,7 +24,10 @@ export default function Work() {
         <h1>{tile.name}</h1>
         <p className="work-date">{tile.date}</p>
         <hr />
-        <p>A short description of {tile.name} will go here.</p>
+        <p>
+          {tile.description ||
+            `A short description of ${tile.name} will go here.`}
+        </p>
       </div>
       <div className="work-media">
         {Demo && <Demo />}

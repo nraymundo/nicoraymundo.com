@@ -25,6 +25,8 @@ export const tiles = [
   },
   {
     name: "Reverb",
+    description:
+      "A mobile app built with React Native (Expo) and the Spotify API, backed by Supabase, that shows a user's top tracks, artists, and albums alongside detailed listening stats for daily, weekly, and monthly date ranges.",
     date: "2026",
     kind: "project",
     project: true,
@@ -34,6 +36,8 @@ export const tiles = [
   },
   {
     name: "Signal",
+    description:
+      "Signal is a dashboard that visualizes WHOOP recovery, sleep, and strain data using GitHub-style calendar heatmaps, with AI-generated readouts (via Anthropic's Claude), streaks, and a shareable year-in-review card. Hosted on Vercel.",
     date: "2025",
     kind: "project",
     project: true,
@@ -58,6 +62,8 @@ export const tiles = [
   },
   {
     name: "Spotify Stats",
+    description:
+      "A mobile app built with React Native and the Spotify API to display a user's top stats.",
     date: "2023",
     kind: "project",
     project: true,
@@ -66,6 +72,8 @@ export const tiles = [
   },
   {
     name: "Pivot",
+    description:
+      "Uses aspects of compilers and interpreters to create a programming language featuring a custom built compiler with semantic analysis, code generation, and code optimization. Also features an accompanying website.",
     date: "2021",
     kind: "coursework",
     project: true,
@@ -81,6 +89,8 @@ export const tiles = [
   },
   {
     name: "Next-Word Prediction",
+    description:
+      "Uses natural language processing to develop a Feed-Forward Neural Network model that was tested on a pre-trained GPT-2 model on next word prediction.",
     date: "2020",
     kind: "coursework",
     project: true,
@@ -104,6 +114,8 @@ export const tiles = [
   },
   {
     name: "NFA Simulator",
+    description:
+      "Implements fundamentals of theory of computation to simulate the construction and querying of nondeterministic finite automata.",
     date: "2019",
     kind: "coursework",
     project: true,
