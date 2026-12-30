@@ -146,7 +146,7 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .gallery figure[data-name="Reverb"] .frame::before,.gallery figure[data-name="Reverb"] .card,.gallery figure[data-name="Spotify Stats"] .frame::before,.gallery figure[data-name="Spotify Stats"] .card{left:-28px;right:-28px}
 /* desktop: photos sit closer together, with wider margins left and right of the grid */
 @media (min-width:901px){
-.gallery{gap:24px;margin-inline:clamp(0px,5vw - 10px,86px)}
+.gallery{gap:24px;margin-inline:clamp(0px,5vw - 20px,76px)}
 .gallery.projects figure{--col:calc((100cqw - 72px) / 4)}
 .gallery.projects.only figure{--col:calc((100cqw - 48px) / 3)}
 }
