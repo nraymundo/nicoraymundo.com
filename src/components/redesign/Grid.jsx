@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { tiles } from "./tiles";
 import PivotDemo from "./PivotDemo";
@@ -40,13 +41,15 @@ export default function Grid({ projectsOnly = false, playing = true }) {
     >
       {shown.map((tile) => {
         const Demo = demos[tile.demo];
+        // every tile is a link to its own page
+        const slug = tile.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         return (
           <figure
             key={tile.name}
             data-name={tile.name}
             className={tile.project ? "project" : undefined}
           >
-            <div className="frame" tabIndex={0}>
+            <Link className="frame" to={`/work/${slug}`}>
               {Demo && <Demo />}
               {tile.video && (
                 <span className="shaped">
@@ -66,7 +69,7 @@ export default function Grid({ projectsOnly = false, playing = true }) {
                 </span>
                 <span className="kind">{tile.kind}</span>
               </figcaption>
-            </div>
+            </Link>
           </figure>
         );
       })}

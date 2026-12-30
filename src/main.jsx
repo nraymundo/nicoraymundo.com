@@ -47,6 +47,11 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
+        // the page behind each project and photo tile: just the logo, menu and cat for now
+        path: "work/:slug",
+        element: <></>,
+      },
+      {
         path: "info",
         element: <Info />,
       },
@@ -89,5 +94,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <RouterProvider router={router} />
       </MotionConfig>
     </ChakraProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );
