@@ -20,16 +20,7 @@ export default function Work() {
   const shots = media[slug] || [];
 
   return (
-    <article
-      className={tile.kind === "photos" ? "work" : "work is-project"}
-      key={slug}
-    >
-      <div
-        className={tile.name.length > 24 ? "work-top long" : "work-top"}
-        aria-hidden="true"
-      >
-        {tile.name}
-      </div>
+    <article className="work" key={slug}>
       <div className="work-text">
         <h1>{tile.name}</h1>
         <p className="work-date">{tile.date}</p>
