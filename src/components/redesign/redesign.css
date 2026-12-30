@@ -135,3 +135,5 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .menu .theme svg{display:block;margin:auto}
 :root[data-theme="dark"] .logo img{filter:invert(1)}
 :root[data-theme="dark"] .logo:hover img,:root[data-theme="dark"] .logo:focus-visible img{filter:invert(0.7)}
+/* phone screenshots are narrow: give their hover cover more width */
+.gallery figure[data-name="Reverb"] .frame::before,.gallery figure[data-name="Reverb"] .card,.gallery figure[data-name="Spotify Stats"] .frame::before,.gallery figure[data-name="Spotify Stats"] .card{left:-28px;right:-28px}
