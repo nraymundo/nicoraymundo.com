@@ -93,7 +93,9 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 
 /* page frame */
 .page{position:relative;min-height:100vh;box-sizing:border-box;padding:120px 40px 40px;background:#F2F2F2;color:#000000;font-family:Ubuntu,sans-serif;font-weight:500}
-.logo{position:absolute;top:40px;left:40px;display:block;line-height:0;z-index:2}
+.logo{position:absolute;top:40px;left:40px;display:block;line-height:0;z-index:4}
+.logo img{transition:filter 0.2s}
+.logo:hover img,.logo:focus-visible img{filter:invert(0.3)}
 .menu{z-index:2}
 .menu a.pill{line-height:32px;text-decoration:none}
 .site:not(.locked) .menu{visibility:visible}
