@@ -17,8 +17,8 @@ import "./components/redesign/redesign.css";
 import { Home, Info, Projects, PhotoJournal } from "./sections";
 import { PhotoSetRoute, ProjectSetRoute } from "./routes";
 
-// Light by default. A new storage key, so that the dark preference the previous
-// design saved for every visitor is not picked up.
+// Dark by default (see theme.js). This storage key is separate from the previous
+// design's, so only choices made with the new switch are picked up.
 const themeStore = {
   type: "localStorage",
   get: (initial) => {
