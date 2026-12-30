@@ -99,14 +99,35 @@ export default function SpinningCat() {
           });
         }
       const m = mini.getContext("2d");
+      // each letter is drawn once, then stamped, so that turning stays cheap
+      const tone =
+        document.documentElement.dataset.theme === "dark" ||
+        mini.closest('[data-theme="dark"]')
+          ? "242,242,242"
+          : "0,0,0";
+      const boxW = cellH * 1.4,
+        boxH = cellH * 1.4;
+      const sprites = {};
+      for (const ch of ramp.slice(1)) {
+        const sprite = document.createElement("canvas");
+        sprite.width = Math.ceil(boxW * dpr * 2);
+        sprite.height = Math.ceil(boxH * dpr * 2);
+        const g = sprite.getContext("2d");
+        g.scale(dpr * 2, dpr * 2);
+        g.font = cellH + 'px "Geist Mono", monospace';
+        g.textBaseline = "top";
+        g.textAlign = "center";
+        g.fillStyle = "rgb(" + tone + ")";
+        // struck twice so glyphs this small still read as solid
+        g.fillText(ch, boxW / 2, 0);
+        g.fillText(ch, boxW / 2 + 0.3, 0);
+        sprites[ch] = sprite;
+      }
       spin = () => {
         const c = Math.cos(angle),
           sn = Math.sin(angle);
         m.setTransform(1, 0, 0, 1, 0, 0);
         m.clearRect(0, 0, mini.width, mini.height);
-        m.font = cellH + 'px "Geist Mono", monospace';
-        m.textBaseline = "top";
-        m.textAlign = "center";
         // letters turn with the cat (mirrored from behind), never thinner than a sliver
         const face = (c < 0 ? -1 : 1) * Math.max(0.35, Math.abs(c));
         const front = c < 0 ? -1 : 1;
@@ -119,7 +140,7 @@ export default function SpinningCat() {
             document.documentElement.dataset.theme === "dark"
               ? "242,242,242"
               : "0,0,0";
-          m.fillStyle = "rgba(" + tone + (side === front ? ",1)" : ",0.3)");
+          m.globalAlpha = side === front ? 1 : 0.3;
           for (const g of glyphs) {
             m.setTransform(
               dpr * face,
@@ -129,9 +150,7 @@ export default function SpinningCat() {
               dpr * (mw / 2 + g.x * c + side * g.z * sn),
               dpr * g.y,
             );
-            // struck twice so glyphs this small still read as black
-            m.fillText(g.ch, 0, 0);
-            m.fillText(g.ch, 0.3, 0);
+            m.drawImage(sprites[g.ch], -boxW / 2, 0, boxW, boxH);
           }
         }
       };
@@ -169,6 +188,28 @@ export default function SpinningCat() {
       grab = null;
       mini.style.cursor = "grab";
     };
+    // turns slowly by itself, left to right: one full turn in 16 seconds
+    const still3d = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let last = 0,
+      loop = 0,
+      onScreen = true;
+    const watch = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    watch.observe(mini);
+    const autoTurn = (t) => {
+      loop = requestAnimationFrame(autoTurn);
+      const dt = t - last;
+      if (dt < 32) return; // about 30 frames a second is plenty
+      last = t;
+      if (grab || !onScreen || mini.closest(".locked")) return;
+      angle =
+        (angle + (Math.PI * 2 * Math.min(dt, 64)) / 16000) % (Math.PI * 2);
+      spin();
+    };
+    if (!still3d) loop = requestAnimationFrame(autoTurn);
     const keyCat = (e) => {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault();
@@ -198,6 +239,8 @@ export default function SpinningCat() {
     return () => {
       live = false;
       cancelAnimationFrame(queued);
+      cancelAnimationFrame(loop);
+      watch.disconnect();
       theme.disconnect();
       on.forEach(([type, fn]) => mini.removeEventListener(type, fn));
     };
