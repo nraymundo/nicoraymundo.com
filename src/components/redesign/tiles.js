@@ -85,13 +85,6 @@ export const tiles = [
     demo: "gpt",
   },
   {
-    name: "NFA Simulator",
-    date: "2020",
-    kind: "coursework",
-    project: true,
-    demo: "nfa",
-  },
-  {
     name: "San Francisco",
     date: "01.2020",
     kind: "photos",
@@ -106,6 +99,13 @@ export const tiles = [
     project: false,
     image: image11,
     alt: "Los Angeles",
+  },
+  {
+    name: "NFA Simulator",
+    date: "2019",
+    kind: "coursework",
+    project: true,
+    demo: "nfa",
   },
   {
     name: "Day N Vegas",
