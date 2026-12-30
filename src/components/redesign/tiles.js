@@ -17,6 +17,8 @@ export const toSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const tiles = [
   {
     name: "Home Hub",
+    description:
+      "A split-flap style home display for an old iPad mini. It shows the time, weather, upcoming subway trains and service alerts, and switches three Govee lights on and off.",
     date: "2026",
     kind: "project",
     project: true,
