@@ -169,6 +169,8 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .work-tech{margin:0;padding:0;list-style:none}
 /* projects: the pinned title is enough on wide screens (the heading stays for screen readers) */
 @media (min-width:901px){.work.is-project h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.work.is-project .work-date,.work.is-project .work-date+hr{display:none}}
+.work-github{display:inline-block;font-size:22px;line-height:0;color:inherit;transition:opacity 0.2s}
+.work-github:hover,.work-github:focus-visible{opacity:0.6}
 .work-media{--col:640px;display:flex;flex-direction:column;align-items:center;gap:40px;min-width:0}
 /* each picture fills the column without growing taller than the window */
 .work-media img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);max-width:calc(var(--ratio, 2) * (100vh - 64px))}

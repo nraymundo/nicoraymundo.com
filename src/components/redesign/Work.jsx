@@ -2,6 +2,7 @@ import { Navigate, useOutletContext, useParams } from "react-router-dom";
 import { Recording } from "./Grid";
 import { tiles, toSlug } from "./tiles";
 import { media } from "./media";
+import { FaGithub } from "react-icons/fa";
 import PivotDemo from "./PivotDemo";
 import NfaDemo from "./NfaDemo";
 import NextWordDemo from "./NextWordDemo";
@@ -45,6 +46,20 @@ export default function Work() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+              </>
+            )}
+            {tile.github && (
+              <>
+                <hr />
+                <a
+                  className="work-github"
+                  href={tile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${tile.name} on GitHub`}
+                >
+                  <FaGithub aria-hidden="true" />
+                </a>
               </>
             )}
           </>

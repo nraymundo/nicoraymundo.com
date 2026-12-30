@@ -47,6 +47,7 @@ export const tiles = [
   },
   {
     name: "Signal",
+    github: "https://github.com/nraymundo/whoop-grid",
     tech: ["TypeScript", "Next.js", "WHOOP API"],
     description:
       "Signal is a dashboard that visualizes WHOOP recovery, sleep, and strain data using GitHub-style calendar heatmaps, with AI-generated readouts (via Anthropic's Claude), streaks, and a shareable year-in-review card. Hosted on Vercel.",
@@ -74,6 +75,7 @@ export const tiles = [
   },
   {
     name: "Spotify Stats",
+    github: "https://github.com/nraymundo/spotify-test",
     tech: ["JavaScript", "React Native", "Spotify API"],
     description:
       "A mobile app built with React Native and the Spotify API to display a user's top stats.",
@@ -85,6 +87,7 @@ export const tiles = [
   },
   {
     name: "Pivot",
+    github: "https://github.com/wdibi/Pivot",
     tech: ["JavaScript", "Ohm", "React"],
     description:
       "Uses aspects of compilers and interpreters to create a programming language featuring a custom built compiler with semantic analysis, code generation, and code optimization. Also features an accompanying website.",
@@ -103,6 +106,7 @@ export const tiles = [
   },
   {
     name: "Next-Word Prediction",
+    github: "https://github.com/lmu-mandy/project-jnw",
     tech: ["Python", "GPT-2"],
     description:
       "Uses natural language processing to develop a Feed-Forward Neural Network model that was tested on a pre-trained GPT-2 model on next word prediction.",
@@ -129,6 +133,7 @@ export const tiles = [
   },
   {
     name: "NFA Simulator",
+    github: "https://github.com/nraymundo/cmsi385",
     tech: ["Python"],
     description:
       "Implements fundamentals of theory of computation to simulate the construction and querying of nondeterministic finite automata.",
