@@ -8,43 +8,43 @@ const entries = [
     place: "Italy",
     date: "01.2025",
     images: photos.italy,
-    path: "italy",
+    path: "/work/italy",
   },
   {
     place: "New Mexico Badlands & Balloon Fiesta",
     date: "10.2024",
     images: photos.new_mexico,
-    path: "new-mexico",
+    path: "/work/new-mexico-badlands-balloon-fiesta",
   },
   {
     place: "London & Edinburgh",
     date: "03.2020",
     images: photos.lon_edi,
-    path: "london-edinburgh",
+    path: "/work/london-edinburgh",
   },
   {
     place: "San Francisco",
     date: "01.2020",
     images: photos.sf,
-    path: "san-francisco",
+    path: "/work/san-francisco",
   },
   {
     place: "Los Angeles",
     date: "01.2020",
     images: photos.la,
-    path: "los-angeles",
+    path: "/work/los-angeles",
   },
   {
     place: "Day N Vegas",
     date: "11.2019",
     images: photos.vegas,
-    path: "vegas",
+    path: "/work/day-n-vegas",
   },
   {
     place: "Tokyo, Osaka, Kyoto",
     date: "05.2019",
     images: photos.japan,
-    path: "japan",
+    path: "/work/japan",
   },
 ];
 
@@ -90,11 +90,16 @@ export default function PhotoJournal() {
             </Link>
           </Flex>
 
-          <SimpleGrid columns={[2, 3, 4]} spacing={6} px={[4, 10]} mt={5}>
+          <SimpleGrid columns={[2, 3, 4]} spacing={6} px={[4, 10]} mt={5} alignItems="center">
             {entry.images.map((img, i) => (
               <Flex key={img.src ?? i} justify="center">
                 <FadeImage
-                  src={img.src}
+                  src={img.src.replace("/photos/", "/photos/thumbs/")}
+                  onError={(e) => {
+                    // no thumbnail yet: fall back to the full photo
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = img.src;
+                  }}
                   aspectRatio={img.ratio}
                   fit="contain"
                   w="100%"

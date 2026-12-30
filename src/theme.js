@@ -19,12 +19,8 @@ const theme = extendTheme({
   styles: {
     global: {
       body: {
-        _light: {
-          bg: "#edede9",
-        },
-        _dark: {
-          bg: "#0A0A0A",
-        },
+        bg: "var(--paper)",
+        color: "var(--ink)",
       },
     },
   },

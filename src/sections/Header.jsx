@@ -1,18 +1,16 @@
-import { Box } from "@chakra-ui/react";
-import NavigationMenu from "../components/NavigationMenu";
+import { Link } from "react-router-dom";
+import SiteMenu from "../components/redesign/SiteMenu";
+import logo from "../assets/redesign/logo.png";
 
 export default function Header() {
   return (
-    <Box
-      w="100%"
-      textColor="#F2F2F2"
-      display="flex"
-      justifyContent="center"
-      flexDirection="row"
-      position="fixed"
-      zIndex={1}
-    >
-      <NavigationMenu />
-    </Box>
+    <header>
+      <Link to="/" className="logo" aria-label="Home">
+        <img alt="" width="34" height="28" src={logo} />
+      </Link>
+      <div className="menu-wrap">
+        <SiteMenu />
+      </div>
+    </header>
   );
 }
