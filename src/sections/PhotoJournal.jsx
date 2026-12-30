@@ -94,7 +94,12 @@ export default function PhotoJournal() {
             {entry.images.map((img, i) => (
               <Flex key={img.src ?? i} justify="center">
                 <FadeImage
-                  src={img.src}
+                  src={img.src.replace("/photos/", "/photos/thumbs/")}
+                  onError={(e) => {
+                    // no thumbnail yet: fall back to the full photo
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = img.src;
+                  }}
                   aspectRatio={img.ratio}
                   fit="contain"
                   w="100%"

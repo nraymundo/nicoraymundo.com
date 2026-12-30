@@ -1,6 +1,6 @@
 import reverbVideo from "../../assets/redesign/reverb.mp4";
 import reverbPoster from "../../assets/redesign/reverb-poster.jpg";
-import image0 from "../../assets/redesign/home-hub.gif";
+import image0 from "../../assets/redesign/home-hub.webp";
 import image2 from "../../assets/redesign/signal.webp";
 import image3 from "../../assets/redesign/italy.webp";
 import image4 from "../../assets/redesign/new-mexico-badlands-balloon-fiesta.webp";
