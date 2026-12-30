@@ -23,11 +23,16 @@ export default function Work() {
       <div className="work-text">
         <h1>{tile.name}</h1>
         <p className="work-date">{tile.date}</p>
-        <hr />
-        <p>
-          {tile.description ||
-            `A short description of ${tile.name} will go here.`}
-        </p>
+        {/* photo sets are just a name and a date */}
+        {tile.kind !== "photos" && (
+          <>
+            <hr />
+            <p>
+              {tile.description ||
+                `A short description of ${tile.name} will go here.`}
+            </p>
+          </>
+        )}
       </div>
       <div className="work-media">
         {Demo && <Demo />}
