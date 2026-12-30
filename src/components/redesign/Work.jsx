@@ -31,6 +31,16 @@ export default function Work() {
               {tile.description ||
                 `A short description of ${tile.name} will go here.`}
             </p>
+            {tile.tech && (
+              <>
+                <hr />
+                <ul className="work-tech" aria-label="Tech stack">
+                  {tile.tech.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </>
         )}
       </div>

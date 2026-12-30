@@ -161,6 +161,7 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .work-text h1{margin:0 0 4px;font:400 26px/1.2 'Texturina Variable',serif;letter-spacing:0.02em}
 .work-text p{margin:0}
 .work-text hr{margin:20px 0;border:0;border-top:1px solid var(--ink)}
+.work-tech{margin:0;padding:0;list-style:none}
 .work-media{--col:640px;display:flex;flex-direction:column;align-items:center;gap:40px;min-width:0}
 /* each picture fills the column without growing taller than the window */
 .work-media img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);max-width:calc(var(--ratio, 2) * (100vh - 64px))}

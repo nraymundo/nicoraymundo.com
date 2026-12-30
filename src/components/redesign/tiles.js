@@ -17,6 +17,14 @@ export const toSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const tiles = [
   {
     name: "Home Hub",
+    tech: [
+      "Python",
+      "JavaScript",
+      "HTML/CSS",
+      "MTA API",
+      "Govee API",
+      "Open-Meteo",
+    ],
     description:
       "A split-flap style home display for an old iPad mini. It shows the time, weather, upcoming subway trains and service alerts, and switches three Govee lights on and off.",
     date: "2026",
@@ -27,6 +35,7 @@ export const tiles = [
   },
   {
     name: "Reverb",
+    tech: ["JavaScript", "React Native", "Spotify API", "Supabase"],
     description:
       "A mobile app built with React Native (Expo) and the Spotify API, backed by Supabase, that shows a user's top tracks, artists, and albums alongside detailed listening stats for daily, weekly, and monthly date ranges.",
     date: "2026",
@@ -38,6 +47,7 @@ export const tiles = [
   },
   {
     name: "Signal",
+    tech: ["TypeScript", "Next.js", "WHOOP API"],
     description:
       "Signal is a dashboard that visualizes WHOOP recovery, sleep, and strain data using GitHub-style calendar heatmaps, with AI-generated readouts (via Anthropic's Claude), streaks, and a shareable year-in-review card. Hosted on Vercel.",
     date: "2025",
@@ -64,6 +74,7 @@ export const tiles = [
   },
   {
     name: "Spotify Stats",
+    tech: ["JavaScript", "React Native", "Spotify API"],
     description:
       "A mobile app built with React Native and the Spotify API to display a user's top stats.",
     date: "2023",
@@ -74,6 +85,7 @@ export const tiles = [
   },
   {
     name: "Pivot",
+    tech: ["JavaScript", "Ohm", "React"],
     description:
       "Uses aspects of compilers and interpreters to create a programming language featuring a custom built compiler with semantic analysis, code generation, and code optimization. Also features an accompanying website.",
     date: "2021",
@@ -91,6 +103,7 @@ export const tiles = [
   },
   {
     name: "Next-Word Prediction",
+    tech: ["Python", "GPT-2"],
     description:
       "Uses natural language processing to develop a Feed-Forward Neural Network model that was tested on a pre-trained GPT-2 model on next word prediction.",
     date: "2020",
@@ -116,6 +129,7 @@ export const tiles = [
   },
   {
     name: "NFA Simulator",
+    tech: ["Python"],
     description:
       "Implements fundamentals of theory of computation to simulate the construction and querying of nondeterministic finite automata.",
     date: "2019",
