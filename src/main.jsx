@@ -12,6 +12,7 @@ import "@fontsource/ubuntu/500.css";
 import "@fontsource/ubuntu/700.css";
 import theme from "./theme";
 import App from "./App.jsx";
+import Work from "./components/redesign/Work.jsx";
 import "./index.css";
 import "./components/redesign/redesign.css";
 import { Home, Info, Projects, PhotoJournal } from "./sections";
@@ -47,9 +48,9 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        // the page behind each project and photo tile: just the logo, menu and cat for now
+        // the page behind each project and photo tile
         path: "work/:slug",
-        element: <></>,
+        element: <Work />,
       },
       {
         path: "info",

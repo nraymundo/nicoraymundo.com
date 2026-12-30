@@ -11,6 +11,8 @@ import image11 from "../../assets/redesign/los-angeles.webp";
 import image12 from "../../assets/redesign/day-n-vegas.webp";
 import image13 from "../../assets/redesign/japan.webp";
 
+export const toSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 // Newest first. `project: true` tiles also make up the Projects page.
 export const tiles = [
   {

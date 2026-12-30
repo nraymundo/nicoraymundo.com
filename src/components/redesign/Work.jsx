@@ -1,0 +1,54 @@
+import { Navigate, useOutletContext, useParams } from "react-router-dom";
+import { Recording } from "./Grid";
+import { tiles, toSlug } from "./tiles";
+import { media } from "./media";
+import PivotDemo from "./PivotDemo";
+import NfaDemo from "./NfaDemo";
+import NextWordDemo from "./NextWordDemo";
+
+const demos = { pivot: PivotDemo, nfa: NfaDemo, gpt: NextWordDemo };
+
+export default function Work() {
+  const { slug } = useParams();
+  const { unlocked } = useOutletContext();
+  const tile = tiles.find((item) => toSlug(item.name) === slug);
+
+  if (!tile) return <Navigate to="/" replace />;
+
+  const Demo = demos[tile.demo];
+  const shots = media[slug] || [];
+
+  return (
+    <article className="work" key={slug}>
+      <div className="work-text">
+        <h1>{tile.name}</h1>
+        <p className="work-date">{tile.date}</p>
+        <hr />
+        <p>A short description of {tile.name} will go here.</p>
+      </div>
+      <div className="work-media">
+        {Demo && <Demo />}
+        {tile.video && (
+          <Recording
+            src={tile.video}
+            poster={tile.poster}
+            label={tile.alt}
+            playing={unlocked}
+          />
+        )}
+        {/* no stills for this one yet: show what its tile shows */}
+        {!Demo && !shots.length && <img src={tile.image} alt={tile.alt} />}
+        {shots.map((shot, i) => (
+          <img
+            key={shot.src}
+            src={shot.src}
+            alt={shot.alt}
+            loading={i < 2 ? "eager" : "lazy"}
+            className={shot.phone ? "phone" : undefined}
+            style={{ "--ratio": shot.ratio }}
+          />
+        ))}
+      </div>
+    </article>
+  );
+}

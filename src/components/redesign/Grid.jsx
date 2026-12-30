@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
-import { tiles } from "./tiles";
+import { tiles, toSlug } from "./tiles";
 import PivotDemo from "./PivotDemo";
 import NfaDemo from "./NfaDemo";
 import NextWordDemo from "./NextWordDemo";
 
 const demos = { pivot: PivotDemo, nfa: NfaDemo, gpt: NextWordDemo };
 
-function Recording({ src, poster, label, playing }) {
+export function Recording({ src, poster, label, playing }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -41,15 +41,13 @@ export default function Grid({ projectsOnly = false, playing = true }) {
     >
       {shown.map((tile) => {
         const Demo = demos[tile.demo];
-        // every tile is a link to its own page
-        const slug = tile.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         return (
           <figure
             key={tile.name}
             data-name={tile.name}
             className={tile.project ? "project" : undefined}
           >
-            <Link className="frame" to={`/work/${slug}`}>
+            <Link className="frame" to={`/work/${toSlug(tile.name)}`}>
               {Demo && <Demo />}
               {tile.video && (
                 <span className="shaped">
