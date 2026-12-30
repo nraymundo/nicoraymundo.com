@@ -37,6 +37,10 @@ export default function CatLoader({ unlocked, onUnlock }) {
       return i;
     });
     let raf = 0;
+    const tone = () =>
+      document.documentElement.dataset.theme === "dark"
+        ? "242,242,242"
+        : "0,0,0";
 
     const size = 15,
       cw = 8.4;
@@ -161,11 +165,11 @@ export default function CatLoader({ unlocked, onUnlock }) {
             )
           ];
         if (ch === " ") continue;
-        ctx.fillStyle = "rgba(0,0,0," + (0.16 + near * 0.3) + ")";
+        ctx.fillStyle = "rgba(" + tone() + "," + (0.16 + near * 0.3) + ")";
         ctx.fillText(ch, px, py);
       }
       ctx.font = fs + 'px "Geist Mono", monospace';
-      ctx.fillStyle = "rgba(0,0,0,0.95)";
+      ctx.fillStyle = "rgba(" + tone() + ",0.95)";
       for (const c of shot.ink) {
         if (charge <= c.order) continue;
         const settling = charge - c.order < 0.08 && charge < 1;

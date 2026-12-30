@@ -1,3 +1,5 @@
+:root{--paper:#F2F2F2;--ink:#000000;--pill-hover:#333333}
+:root[data-theme="dark"]{--paper:#0A0A0A;--ink:#F2F2F2;--pill-hover:#CCCCCC}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 48px;animation:infoIn 0.6s both}
 .gallery figure{margin:0;display:flex;align-items:center;justify-content:center;height:270px;min-width:0;min-height:0}
 .gallery img{display:block;max-width:100%;max-height:270px}
@@ -16,13 +18,13 @@
 @media (prefers-reduced-motion: reduce){.gallery{animation:none}}
 [data-info]{display:none;animation:infoIn 0.6s both}
 @keyframes infoIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-[data-info] a{color:#000000;text-decoration:none;white-space:nowrap}
+[data-info] a{color:var(--ink);text-decoration:none;white-space:nowrap}
 [data-info] a svg{transition:transform 0.25s cubic-bezier(0.22,1,0.36,1)}
 [data-info] a:hover svg,[data-info] a:focus-visible svg{transform:translate(3px,-3px)}
 @media (prefers-reduced-motion: reduce){[data-info]{animation:none}[data-info] a svg{transition:none}}
 .email{user-select:none;-webkit-user-select:none;margin-top:64px;margin-left:auto;width:max-content;font-family:Ubuntu,sans-serif;font-weight:500;font-size:14px;line-height:20px;opacity:0;visibility:hidden;transition:opacity 0.6s,visibility 0s 0.6s}
 .email.shown{opacity:1;visibility:visible;transition:opacity 0.6s,visibility 0s}
-.email a{display:block;width:max-content;color:#000000;text-decoration:none}
+.email a{display:block;width:max-content;color:var(--ink);text-decoration:none}
 .email a:hover,.email a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .email{max-width:100%}.email canvas{display:block;width:clamp(150px,22vw,333px)!important;max-width:100%;height:auto!important}
 h1 a{transition:color 0.2s}
@@ -30,8 +32,8 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 @keyframes menuIn{from{opacity:0}to{opacity:1}}
 .menu.open,.menu.closed{animation:menuIn 0.9s 0.95s both}
 .menu{position:absolute;top:38px;right:40px;display:flex;justify-content:flex-end;visibility:hidden;font-family:Ubuntu,sans-serif;font-weight:500;font-size:16px;line-height:32px}
-.pill{display:none;box-sizing:border-box;height:32px;overflow:hidden;white-space:nowrap;text-align:center;border:0;border-radius:2px;background:#000000;font:inherit;cursor:pointer;transition:background-color 0.2s;margin:0 0 0 6px;padding:0 14px}
-.menu .pill{color:#F2F2F2}.menu .pill:hover,.menu .pill:focus-visible,.menu.opening .toggle,.menu.closing .close{background:#333333}
+.pill{display:none;box-sizing:border-box;height:32px;overflow:hidden;white-space:nowrap;text-align:center;border:0;border-radius:2px;background:var(--ink);font:inherit;cursor:pointer;transition:background-color 0.2s;margin:0 0 0 6px;padding:0 14px}
+.menu .pill{color:var(--paper)}.menu .pill:hover,.menu .pill:focus-visible,.menu.opening .toggle,.menu.closing .close{background:var(--pill-hover)}
 @keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .menu.open .item,.menu.closed .toggle{display:block;animation:wipeIn 0.65s cubic-bezier(0.65,0,0.35,1) both}
 @keyframes wipeOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
@@ -92,7 +94,7 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 @media (hover:none){.gallery.projects figure{flex-direction:column;height:auto;min-height:min(300px,var(--col))}.gallery.projects figure::after{content:attr(data-name);margin-top:12px;font:13px 'Instrument Sans Variable',sans-serif;text-align:center}}
 
 /* page frame */
-.page{position:relative;min-height:100vh;box-sizing:border-box;padding:120px 40px 40px;background:#F2F2F2;color:#000000;font-family:Ubuntu,sans-serif;font-weight:500}
+.page{position:relative;min-height:100vh;box-sizing:border-box;padding:120px 40px 40px;background:var(--paper);color:var(--ink);font-family:Ubuntu,sans-serif;font-weight:500}
 .logo{position:absolute;top:40px;left:40px;display:block;line-height:0;z-index:4}
 .logo img{transition:filter 0.1s}
 .logo:hover img,.logo:focus-visible img{filter:invert(0.3)}
@@ -109,7 +111,7 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 /* loading screen */
 .loader{position:fixed;inset:0;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}
 .loader canvas{display:block;width:100%;height:100%;transition:opacity 0.8s 0.25s}
-.loader button{position:fixed;right:40px;bottom:40px;padding:0;border:0;background:none;color:#000000;font-family:Ubuntu,sans-serif;font-weight:500;font-size:18px;cursor:pointer;transition:opacity 0.4s}
+.loader button{position:fixed;right:40px;bottom:40px;padding:0;border:0;background:none;color:var(--ink);font-family:Ubuntu,sans-serif;font-weight:500;font-size:18px;cursor:pointer;transition:opacity 0.4s}
 .loader.unlocked{pointer-events:none;visibility:hidden;transition:visibility 0s 1.1s}
 .loader.unlocked canvas,.loader.unlocked button{opacity:0}
 
@@ -127,3 +129,9 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 }
 main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -40px}
 @media (max-width:600px){main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -20px}}
+
+/* theme switch */
+.menu .theme{width:32px;padding:0}
+.menu .theme svg{display:block;margin:auto}
+:root[data-theme="dark"] .logo img{filter:invert(1)}
+:root[data-theme="dark"] .logo:hover img,:root[data-theme="dark"] .logo:focus-visible img{filter:invert(0.7)}

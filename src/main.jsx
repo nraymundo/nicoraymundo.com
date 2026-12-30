@@ -17,8 +17,25 @@ import "./components/redesign/redesign.css";
 import { Home, Info, Projects, PhotoJournal } from "./sections";
 import { PhotoSetRoute, ProjectSetRoute } from "./routes";
 
-// The site is light only; ignore a dark preference saved by the previous design.
-const lightOnly = { type: "localStorage", get: () => "light", set: () => {} };
+// Light by default. A new storage key, so that the dark preference the previous
+// design saved for every visitor is not picked up.
+const themeStore = {
+  type: "localStorage",
+  get: (initial) => {
+    try {
+      return localStorage.getItem("theme") || initial;
+    } catch {
+      return initial;
+    }
+  },
+  set: (value) => {
+    try {
+      localStorage.setItem("theme", value);
+    } catch {
+      // storage unavailable: the choice lasts until reload
+    }
+  },
+};
 
 const router = createBrowserRouter([
   {
@@ -67,7 +84,7 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <ChakraProvider theme={theme} colorModeManager={lightOnly}>
+    <ChakraProvider theme={theme} colorModeManager={themeStore}>
       <MotionConfig reducedMotion="never">
         <RouterProvider router={router} />
       </MotionConfig>

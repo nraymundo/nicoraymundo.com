@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useColorMode } from "@chakra-ui/react";
+import { MdDarkMode, MdLightMode } from "react-icons/md";
 import Resume from "../../assets/resume.pdf";
 
 const WIPE = 650;
@@ -15,6 +17,8 @@ export default function SiteMenu() {
   const [state, setState] = useState("closed"); // closed | opening | open | closing
   const [swapped, setSwapped] = useState(false);
   const timer = useRef(0);
+  const { colorMode, toggleColorMode } = useColorMode();
+  const dark = colorMode === "dark";
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -59,6 +63,18 @@ export default function SiteMenu() {
 
   return (
     <nav className={className} aria-label="Pages">
+      <button
+        type="button"
+        className="pill item theme"
+        aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+        onClick={toggleColorMode}
+      >
+        {dark ? (
+          <MdLightMode aria-hidden="true" />
+        ) : (
+          <MdDarkMode aria-hidden="true" />
+        )}
+      </button>
       {pages.map((page) => (
         <Link key={page.to} className="pill item" to={page.to} onClick={close}>
           {page.name}

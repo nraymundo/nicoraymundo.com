@@ -115,7 +115,11 @@ export default function SpinningCat() {
           Math.abs(sn) > 0.7 ? [-1, -0.66, -0.33, 0, 0.33, 0.66, 1] : [-1, 1];
         for (const layer of layers) {
           const side = layer * front;
-          m.fillStyle = side === front ? "#000000" : "rgba(0,0,0,0.3)";
+          const tone =
+            document.documentElement.dataset.theme === "dark"
+              ? "242,242,242"
+              : "0,0,0";
+          m.fillStyle = "rgba(" + tone + (side === front ? ",1)" : ",0.3)");
           for (const g of glyphs) {
             m.setTransform(
               dpr * face,
@@ -179,6 +183,13 @@ export default function SpinningCat() {
       ["keydown", keyCat],
     ];
     on.forEach(([type, fn]) => mini.addEventListener(type, fn));
+    // redraw when the theme changes
+    const theme = new MutationObserver(() => {
+      if (image.complete) drawMini();
+    });
+    theme.observe(document.documentElement, {
+      attributeFilter: ["data-theme"],
+    });
     Promise.all([image.decode(), document.fonts.load('3px "Geist Mono"')])
       .then(() => {
         if (live) drawMini();
@@ -187,6 +198,7 @@ export default function SpinningCat() {
     return () => {
       live = false;
       cancelAnimationFrame(queued);
+      theme.disconnect();
       on.forEach(([type, fn]) => mini.removeEventListener(type, fn));
     };
   }, []);

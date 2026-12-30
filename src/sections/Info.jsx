@@ -17,7 +17,7 @@ export default function Info() {
           href={"https://americanexpress.com"}
           target={"_blank"}
           style={{
-            color: "#000000",
+            color: "inherit",
             fontFamily: "Ubuntu, sans-serif",
             fontWeight: "700",
           }}
