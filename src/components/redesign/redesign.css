@@ -156,20 +156,12 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .site>main>.email{flex:none;margin-top:auto;padding-top:64px}
 @media (max-width:600px){.site>main{min-height:calc(100vh - 210px)}}
 /* a project's page: words on the left, pictures down the middle */
-.work{display:grid;grid-template-columns:22% minmax(0,1fr) 22%;gap:40px;animation:workIn 0.6s both;font-family:'Instrument Sans Variable',sans-serif;color:var(--ink)}
-/* the title again, level with the logo and menu */
-.work{position:relative}
-.work-top{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1;box-sizing:border-box;width:calc(56vw - 119px);height:108px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 clamp(32px,2.9vw,42px)/1.15 'Texturina Variable',serif;letter-spacing:0.02em;pointer-events:none}
-.work-top.long{font-size:clamp(26px,2.3vw,34px)}
-/* fade only: a moving parent would unpin the title while it plays */
-@keyframes workIn{from{opacity:0}to{opacity:1}}
+.work{display:grid;grid-template-columns:22% minmax(0,1fr) 22%;gap:40px;animation:infoIn 0.6s both;font-family:'Instrument Sans Variable',sans-serif;color:var(--ink)}
 .work-text{--drop:11vh;margin-top:var(--drop);position:sticky;top:calc(120px + var(--drop));align-self:start;font-size:14px;line-height:1.5}
 .work-text h1{margin:0 0 4px;font:400 26px/1.2 'Texturina Variable',serif;letter-spacing:0.02em}
 .work-text p{margin:0}
 .work-text hr{margin:20px 0;border:0;border-top:1px solid var(--ink)}
 .work-tech{margin:0;padding:0;list-style:none}
-/* projects: the pinned title is enough on wide screens (the heading stays for screen readers) */
-@media (min-width:901px){.work.is-project h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.work.is-project .work-date,.work.is-project .work-date+hr{display:none}}
 .work-github{display:inline-block;font-size:22px;line-height:0;color:inherit;transition:opacity 0.2s}
 .work-github:hover,.work-github:focus-visible{opacity:0.6}
 .work-media{--col:640px;display:flex;flex-direction:column;align-items:center;gap:40px;min-width:0}
@@ -182,5 +174,5 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 @media (min-width:901px){.work-media{padding-top:64px}}
 /* the empty right column is the cat's: it stays in view while the pictures scroll */
 @media (min-width:901px){.site>main:has(.work)>.email{position:fixed;right:40px;bottom:32px;margin:0;padding:0}}
-@media (max-width:900px){.work{grid-template-columns:minmax(0,1fr);gap:32px}.work-text{position:static;margin-top:0}.work-top{display:none}.work-media{gap:24px}}
+@media (max-width:900px){.work{grid-template-columns:minmax(0,1fr);gap:32px}.work-text{position:static;margin-top:0}.work-media{gap:24px}}
 @media (prefers-reduced-motion: reduce){.work{animation:none}}
