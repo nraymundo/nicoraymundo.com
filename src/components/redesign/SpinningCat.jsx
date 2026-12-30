@@ -136,17 +136,18 @@ export default function SpinningCat() {
         m.clearRect(0, 0, mini.width, mini.height);
         // letters turn with the cat (mirrored from behind), never thinner than a sliver
         const face = (c < 0 ? -1 : 1) * Math.max(0.35, Math.abs(c));
-        const front = c < 0 ? -1 : 1;
-        // turned toward edge-on, fill in between the two faces so the body reads as solid
-        const layers =
-          Math.abs(sn) > 0.7 ? [-1, -0.66, -0.33, 0, 0.33, 0.66, 1] : [-1, 1];
-        for (const layer of layers) {
-          const side = layer * front;
+        // the slices between the two faces fade in as it turns, so the body fills without a jump
+        const fill = Math.min(1, Math.max(0, (Math.abs(sn) - 0.2) / 0.7));
+        const inner = fill * fill * (3 - 2 * fill);
+        for (const side of [-1, -0.66, -0.33, 0, 0.33, 0.66, 1]) {
+          const weight = Math.abs(side) === 1 ? 1 : inner;
+          if (weight < 0.02) continue;
           const tone =
             document.documentElement.dataset.theme === "dark"
               ? "242,242,242"
               : "0,0,0";
-          m.globalAlpha = side === front ? 1 : 0.3;
+          // the nearer side is brighter, changing smoothly as it comes round
+          m.globalAlpha = weight * (0.65 + 0.35 * side * c);
           for (const g of glyphs) {
             m.setTransform(
               dpr * face,
