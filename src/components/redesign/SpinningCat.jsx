@@ -3,7 +3,7 @@ import lastFrame from "../../assets/redesign/cat/8.png";
 
 const ramp = " .:-=+*#%@";
 
-// A small ASCII cat at the foot of the home page. Drag sideways to turn it.
+// A small ASCII cat at the foot of every page. Drag sideways to turn it.
 export default function SpinningCat() {
   const ref = useRef(null);
 

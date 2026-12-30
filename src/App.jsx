@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./sections/Header";
 import CatLoader from "./components/redesign/CatLoader";
+import SpinningCat from "./components/redesign/SpinningCat";
 
 function App() {
   const location = useLocation();
@@ -22,6 +23,7 @@ function App() {
         <Header />
         <main>
           <Outlet context={{ unlocked }} />
+          <SpinningCat />
         </main>
       </div>
     </div>

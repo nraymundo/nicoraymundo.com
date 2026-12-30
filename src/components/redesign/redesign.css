@@ -150,3 +150,7 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .gallery.projects figure{--col:calc((100cqw - 120px) / 4)}
 .gallery.projects.only figure{--col:calc((100cqw - 80px) / 3)}
 }
+/* the cat sits at the bottom right, even on pages too short to fill the window */
+main{display:flex;flex-direction:column;min-height:calc(100vh - 240px)}
+main>.email{flex:none;margin-top:auto;padding-top:64px}
+@media (max-width:600px){main{min-height:calc(100vh - 210px)}}
