@@ -174,9 +174,11 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 .work-media{--col:640px;display:flex;flex-direction:column;align-items:center;gap:40px;min-width:0}
 /* each picture fills the column without growing taller than the window */
 .work-media img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);max-width:calc(var(--ratio, 2) * (100vh - 64px))}
-.work-media img.phone{max-width:calc(var(--ratio) * min(640px, 100vh - 64px))}
-.work-media video{display:block;height:min(640px,100vh - 64px);max-width:100%;aspect-ratio:536/1080;object-fit:fill;-webkit-mask:url(../../assets/redesign/reverb-mask.png) center/100% 100% no-repeat;mask:url(../../assets/redesign/reverb-mask.png) center/100% 100% no-repeat}
+.work-media img.phone{max-width:calc(var(--ratio) * min(640px, 100vh - 208px))}
+.work-media video{display:block;height:min(640px,100vh - 208px);max-width:100%;aspect-ratio:536/1080;object-fit:fill;-webkit-mask:url(../../assets/redesign/reverb-mask.png) center/100% 100% no-repeat;mask:url(../../assets/redesign/reverb-mask.png) center/100% 100% no-repeat}
 .work-media .demo{width:100%;max-width:640px}
+/* wide screens: pictures start level with the grid on home */
+@media (min-width:901px){.work-media{padding-top:64px}}
 /* the empty right column is the cat's: it stays in view while the pictures scroll */
 @media (min-width:901px){.site>main:has(.work)>.email{position:fixed;right:40px;bottom:32px;margin:0;padding:0}}
 @media (max-width:900px){.work{grid-template-columns:minmax(0,1fr);gap:32px}.work-text{position:static;margin-top:0}.work-top{display:none}.work-media{gap:24px}}
