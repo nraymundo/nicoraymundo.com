@@ -90,7 +90,7 @@ export default function PhotoJournal() {
             </Link>
           </Flex>
 
-          <SimpleGrid columns={[2, 3, 4]} spacing={6} px={[4, 10]} mt={5}>
+          <SimpleGrid columns={[2, 3, 4]} spacing={6} px={[4, 10]} mt={5} alignItems="center">
             {entry.images.map((img, i) => (
               <Flex key={img.src ?? i} justify="center">
                 <FadeImage

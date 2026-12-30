@@ -1,14 +1,13 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { Box, useColorModeValue } from "@chakra-ui/react";
 import Header from "./sections/Header";
-import Footer from "./sections/Footer";
-import CursorDot from "./components/CursorDot";
+import CatLoader from "./components/redesign/CatLoader";
 
 function App() {
-  const bg = useColorModeValue("#F2F2F2", "#0A0A0A");
   const location = useLocation();
+  // The cat greets visitors who arrive on the home page; links to other pages skip it.
+  const [locked] = useState(() => location.pathname === "/");
+  const [unlocked, setUnlocked] = useState(!locked);
 
   useLayoutEffect(() => {
     requestAnimationFrame(() => {
@@ -17,33 +16,15 @@ function App() {
   }, [location.pathname]);
 
   return (
-    <Box
-      bg={bg}
-      width="100%"
-      minH="100vh"
-      pt={5}
-      display="flex"
-      flexDirection="column"
-    >
-      <Header />
-      <CursorDot className="cursor-dot" />
-      <Box as="main" flex="1">
-        <Outlet />
-        {/* <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ y: "100vh" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Box>
-              <Outlet />
-            </Box>
-          </motion.div>
-        </AnimatePresence> */}
-      </Box>
-      <Footer />
-    </Box>
+    <div className="page">
+      {locked && <CatLoader unlocked={unlocked} onUnlock={() => setUnlocked(true)} />}
+      <div className={unlocked ? "site" : "site locked"}>
+        <Header />
+        <main>
+          <Outlet context={{ unlocked }} />
+        </main>
+      </div>
+    </div>
   );
 }
 

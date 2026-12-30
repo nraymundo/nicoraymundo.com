@@ -1,17 +1,24 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { ChakraProvider, ColorModeScript } from "@chakra-ui/react";
+import { ChakraProvider } from "@chakra-ui/react";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import "@fontsource-variable/texturina";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/geist-mono/400.css";
 import "@fontsource/ubuntu/300.css";
+import "@fontsource/ubuntu/400.css";
 import "@fontsource/ubuntu/500.css";
 import "@fontsource/ubuntu/700.css";
 import theme from "./theme";
 import App from "./App.jsx";
 import "./index.css";
-import { Projects, About, PhotoJournal } from "./sections";
+import "./components/redesign/redesign.css";
+import { Home, Info, Projects, PhotoJournal } from "./sections";
 import { PhotoSetRoute, ProjectSetRoute } from "./routes";
+
+// The site is light only; ignore a dark preference saved by the previous design.
+const lightOnly = { type: "localStorage", get: () => "light", set: () => {} };
 
 const router = createBrowserRouter([
   {
@@ -20,7 +27,11 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <About />,
+        element: <Home />,
+      },
+      {
+        path: "info",
+        element: <Info />,
       },
       {
         path: "projects",
@@ -56,8 +67,7 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <ChakraProvider theme={theme}>
-      <ColorModeScript initialColorMode={theme.config.initialColorMode} />
+    <ChakraProvider theme={theme} colorModeManager={lightOnly}>
       <MotionConfig reducedMotion="never">
         <RouterProvider router={router} />
       </MotionConfig>

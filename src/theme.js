@@ -1,7 +1,7 @@
 import { extendTheme } from "@chakra-ui/react";
 
 const config = {
-  initialColorMode: "dark",
+  initialColorMode: "light",
   useSystemColorMode: false,
 };
 
@@ -19,12 +19,8 @@ const theme = extendTheme({
   styles: {
     global: {
       body: {
-        _light: {
-          bg: "#edede9",
-        },
-        _dark: {
-          bg: "#0A0A0A",
-        },
+        bg: "#F2F2F2",
+        color: "#000000",
       },
     },
   },
