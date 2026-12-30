@@ -160,6 +160,7 @@ main .photo-journal,main [class$="-photos"],main [class$="-details"]{margin:0 -4
 /* the title again, level with the logo and menu */
 .work{position:relative}
 .work-top{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1;box-sizing:border-box;width:calc(56vw - 119px);height:108px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 clamp(32px,2.9vw,42px)/1.15 'Texturina Variable',serif;letter-spacing:0.02em;pointer-events:none}
+.work-top.long{font-size:clamp(26px,2.3vw,34px)}
 /* fade only: a moving parent would unpin the title while it plays */
 @keyframes workIn{from{opacity:0}to{opacity:1}}
 .work-text{--drop:11vh;margin-top:var(--drop);position:sticky;top:calc(120px + var(--drop));align-self:start;font-size:14px;line-height:1.5}

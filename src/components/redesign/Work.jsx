@@ -24,7 +24,10 @@ export default function Work() {
       className={tile.kind === "photos" ? "work" : "work is-project"}
       key={slug}
     >
-      <div className="work-top" aria-hidden="true">
+      <div
+        className={tile.name.length > 24 ? "work-top long" : "work-top"}
+        aria-hidden="true"
+      >
         {tile.name}
       </div>
       <div className="work-text">
