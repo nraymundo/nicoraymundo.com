@@ -97,8 +97,8 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 .menu{z-index:2}
 .menu a.pill{line-height:32px;text-decoration:none}
 .site:not(.locked) .menu{visibility:visible}
-.site header,.site main{transition:opacity 0.9s 0.95s,transform 0.9s 0.95s cubic-bezier(0.22,1,0.36,1),visibility 0s 0.95s}
-.site.locked header,.site.locked main{opacity:0;visibility:hidden}
+.site .menu-wrap,.site main{transition:opacity 0.9s 0.95s,transform 0.9s 0.95s cubic-bezier(0.22,1,0.36,1),visibility 0s 0.95s}
+.site.locked .menu-wrap,.site.locked main{opacity:0;visibility:hidden}
 .site.locked main{transform:translateY(24px)}
 [data-info]{display:block}
 [data-info] a svg{display:inline-block}

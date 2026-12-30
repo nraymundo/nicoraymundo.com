@@ -8,7 +8,9 @@ export default function Header() {
       <Link to="/" className="logo" aria-label="Home">
         <img alt="" width="34" height="28" src={logo} />
       </Link>
-      <SiteMenu />
+      <div className="menu-wrap">
+        <SiteMenu />
+      </div>
     </header>
   );
 }
