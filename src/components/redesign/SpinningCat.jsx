@@ -100,30 +100,36 @@ export default function SpinningCat() {
         }
       const m = mini.getContext("2d");
       // each letter is drawn once, then stamped, so that turning stays cheap
-      const tone =
-        document.documentElement.dataset.theme === "dark" ||
-        mini.closest('[data-theme="dark"]')
-          ? "242,242,242"
-          : "0,0,0";
       const boxW = cellH * 1.4,
         boxH = cellH * 1.4;
-      const sprites = {};
-      for (const ch of ramp.slice(1)) {
-        const sprite = document.createElement("canvas");
-        sprite.width = Math.ceil(boxW * dpr * 2);
-        sprite.height = Math.ceil(boxH * dpr * 2);
-        const g = sprite.getContext("2d");
-        g.scale(dpr * 2, dpr * 2);
-        g.font = cellH + 'px "Geist Mono", monospace';
-        g.textBaseline = "top";
-        g.textAlign = "center";
-        g.fillStyle = "rgb(" + tone + ")";
-        // struck twice so glyphs this small still read as solid
-        g.fillText(ch, boxW / 2, 0);
-        g.fillText(ch, boxW / 2 + 0.3, 0);
-        sprites[ch] = sprite;
-      }
+      // one set of letters per theme, made the first time it is needed
+      const sets = {};
+      const lettersIn = (tone) => {
+        if (sets[tone]) return sets[tone];
+        const sprites = (sets[tone] = {});
+        for (const ch of ramp.slice(1)) {
+          const sprite = document.createElement("canvas");
+          sprite.width = Math.ceil(boxW * dpr * 2);
+          sprite.height = Math.ceil(boxH * dpr * 2);
+          const g = sprite.getContext("2d");
+          g.scale(dpr * 2, dpr * 2);
+          g.font = cellH + 'px "Geist Mono", monospace';
+          g.textBaseline = "top";
+          g.textAlign = "center";
+          g.fillStyle = tone;
+          // struck twice so glyphs this small still read as solid
+          g.fillText(ch, boxW / 2, 0);
+          g.fillText(ch, boxW / 2 + 0.3, 0);
+          sprites[ch] = sprite;
+        }
+        return sprites;
+      };
       spin = () => {
+        const sprites = lettersIn(
+          document.documentElement.dataset.theme === "dark"
+            ? "#f2f2f2"
+            : "#000000",
+        );
         const c = Math.cos(angle),
           sn = Math.sin(angle);
         m.setTransform(1, 0, 0, 1, 0, 0);
