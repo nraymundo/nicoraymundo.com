@@ -129,6 +129,7 @@ export default function CatLoader({ unlocked, onUnlock }) {
           holding = false;
           done = true;
           document.documentElement.style.overflow = "";
+          window.scrollTo(0, 0);
           onUnlockRef.current();
         }
       }
@@ -213,10 +214,19 @@ export default function CatLoader({ unlocked, onUnlock }) {
       ["blur", up],
     ];
     on.forEach(([type, fn]) => window.addEventListener(type, fn));
+    // The page stays at the top while locked. The browser can otherwise bring
+    // back the old scroll position on refresh, which leaves a gap on unlock.
+    window.history.scrollRestoration = "manual";
+    const toTop = () => {
+      if (!done) window.scrollTo(0, 0);
+    };
+    window.addEventListener("scroll", toTop);
+    toTop();
     document.documentElement.style.overflow = "hidden";
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", toTop);
       on.forEach(([type, fn]) => window.removeEventListener(type, fn));
       document.documentElement.style.overflow = "";
     };
