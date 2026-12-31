@@ -66,7 +66,7 @@ export default function CatLoader({ unlocked, onUnlock }) {
     const build = () => {
       w = el.clientWidth;
       phone = w < 600;
-      fs = phone ? 4 : 7;
+      fs = phone ? 3 : 7;
       fw = fs * 0.6;
       const ratio = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
       h = el.clientHeight;
@@ -77,11 +77,7 @@ export default function CatLoader({ unlocked, onUnlock }) {
       rows = Math.ceil(h / size);
       // sized so the longest stride (frame 8) spans most of the screen
       const shape = shots[0].height / shots[0].width;
-      // on a phone the cat also takes most of the width
-      const iw = Math.min(
-        phone ? w * 0.92 : (w * 0.7 * shots[0].width) / 1080,
-        (h * 0.6) / shape,
-      );
+      const iw = Math.min((w * 0.7 * shots[0].width) / 1080, (h * 0.6) / shape);
       const ih = iw * shape;
       const left = (w - iw) / 2,
         top = (h - ih) / 2;
