@@ -118,9 +118,9 @@ h1 a:hover,h1 a:focus-visible{color:#006FCF !important}
 
 /* loading screen */
 .loader{position:fixed;inset:0;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}
-.loader canvas{display:block;width:100%;height:100%;transition:opacity 0.8s 0.25s}
+.loader canvas{display:block;width:100%;height:100%;transition:opacity 0.8s 0.5s}
 .loader button{position:fixed;right:40px;bottom:40px;padding:0;border:0;background:none;color:var(--ink);font-family:Ubuntu,sans-serif;font-weight:500;font-size:18px;cursor:pointer;transition:opacity 0.4s}
-.loader.unlocked{pointer-events:none;visibility:hidden;transition:visibility 0s 1.1s}
+.loader.unlocked{pointer-events:none;visibility:hidden;transition:visibility 0s 1.35s}
 .loader.unlocked canvas,.loader.unlocked button{opacity:0}
 
 /* phones */
