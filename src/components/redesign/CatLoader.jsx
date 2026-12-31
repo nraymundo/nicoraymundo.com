@@ -45,8 +45,10 @@ export default function CatLoader({ unlocked, onUnlock }) {
     const size = 15,
       cw = 8.4;
     // the picture uses a much finer grid than the background, for detail
-    const fs = 7,
-      fw = 4.2;
+    // phones get smaller characters, or there are too few of them to read the cat
+    let fs = 7,
+      fw = 4.2,
+      phone = false;
     const ramp = " .:-=+*#%@";
     let w = 0,
       h = 0,
@@ -62,8 +64,11 @@ export default function CatLoader({ unlocked, onUnlock }) {
       last = 0;
     // sample the picture onto the character grid
     const build = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       w = el.clientWidth;
+      phone = w < 600;
+      fs = phone ? 3 : 7;
+      fw = fs * 0.6;
+      const ratio = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
       h = el.clientHeight;
       el.width = w * ratio;
       el.height = h * ratio;
@@ -179,6 +184,8 @@ export default function CatLoader({ unlocked, onUnlock }) {
           c.px,
           c.py,
         );
+        // struck twice on phones so characters this small still read as solid
+        if (phone) ctx.fillText(c.ch, c.px + 0.3, c.py);
       }
     };
     const frame = (t) => {
